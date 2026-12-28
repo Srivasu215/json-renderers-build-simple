@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Global Scope Function — json-renderers-build-simple</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../assets/study.css" rel="stylesheet">
+  <link href="../assets/v2-hero.css" rel="stylesheet">
+  <style>
+    :root {
+      --gf-bg: #050814;
+      --gf-card: rgba(13, 20, 38, 0.82);
+      --gf-card-alt: rgba(15, 23, 42, 0.65);
+      --gf-border: rgba(148, 163, 184, 0.18);
+      --gf-text: #f8fafc;
+      --gf-muted: #94a3b8;
+      --gf-indigo: #818cf8;
+      --gf-cyan: #22d3ee;
+      --gf-emerald: #34d399;
+    }
+
+    html, body {
+      height: auto;
+      margin: 0;
+      padding: 0;
+      color: var(--gf-text);
+      background:
+        radial-gradient(960px 500px at 14% 4%, rgba(79, 70, 229, 0.32), transparent 60%),
+        radial-gradient(820px 460px at 88% 10%, rgba(6, 182, 212, 0.22), transparent 58%),
+        radial-gradient(700px 400px at 50% 98%, rgba(16, 185, 129, 0.1), transparent 60%),
+        var(--gf-bg);
+      background-attachment: fixed;
+    }
+
+    .engine-top-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    .engine-top-wrap .v2-panel {
+      height: auto;
+      min-height: 215px;
+    }
+    .engine-top-wrap .v2-panel-body {
+      padding: 14px;
+    }
+    .engine-top-wrap .v2-code {
+      font-size: 0.74rem;
+      line-height: 1.62;
+    }
+    .engine-top-wrap .v2-core {
+      height: 170px;
+    }
+    .engine-top-wrap .v2-ui-canvas {
+      min-height: 160px;
+    }
+    .engine-top-wrap .v2-stage-grid {
+      grid-template-columns: minmax(0, 1.25fr) auto 142px auto minmax(0, 1.05fr);
+    }
+    @media (max-width: 960px) {
+      .engine-top-wrap .v2-stage-grid {
+        grid-template-columns: 1fr;
+      }
+      .engine-top-wrap .v2-arrow {
+        width: 3px;
+        height: 20px;
+        margin: 0 auto;
+      }
+      .engine-top-wrap .v2-arrow::after {
+        right: -4px;
+        top: auto;
+        bottom: -2px;
+        border-left: 5.5px solid transparent;
+        border-right: 5.5px solid transparent;
+        border-top: 8px solid #22d3ee;
+        border-bottom: none;
+      }
+    }
+
+    /* Dark Topbar matching v2/index.html */
+    .doc-topbar {
+      background: rgba(5, 8, 20, 0.72);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      backdrop-filter: blur(14px);
+    }
+    .doc-crumb { color: #64748b; }
+    .doc-crumb a { color: #cbd5e1; }
+    .doc-crumb a:hover { color: var(--gf-cyan); }
+    .doc-crumb .current { color: #fff; }
+
+    .hub-btn {
+      background: rgba(15, 23, 42, 0.72);
+      color: #cbd5e1;
+      border: 1px solid var(--gf-border);
+    }
+    .hub-btn:hover {
+      background: rgba(79, 70, 229, 0.24);
+      border-color: rgba(129, 140, 248, 0.5);
+      color: #fff;
+    }
+
+    /* Keep cascading Examples dropdown crisp in dark mode */
+    .ex-mega {
+      background: #0f172a;
+      border-color: rgba(148, 163, 184, 0.24);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .ex-mega-cats {
+      background: rgba(7, 11, 20, 0.85);
+      border-right-color: rgba(148, 163, 184, 0.16);
+    }
+    .ex-cat-item { color: #cbd5e1; }
+    .ex-cat-item .count { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
+    .ex-cat-item:hover, .ex-cat-item.active {
+      background: rgba(79, 70, 229, 0.26);
+      color: #fff;
+    }
+    .ex-cat-item.active .count, .ex-cat-item:hover .count {
+      background: rgba(34, 211, 238, 0.22);
+      color: #a5f3fc;
+    }
+    .ex-mega-items-head {
+      color: #94a3b8;
+      border-bottom-color: rgba(148, 163, 184, 0.16);
+    }
+    .ex-mega-items-head a { color: var(--gf-cyan); }
+    .ex-sub-item { color: #f1f5f9; }
+    .ex-sub-item .sub-key { color: #94a3b8; }
+    .ex-sub-item:hover {
+      background: rgba(79, 70, 229, 0.24);
+      color: #fff;
+    }
+    .ex-sub-item:hover .sub-key { color: #a5f3fc; }
+
+    /* Main Content Dark Glass Cards */
+    .doc-shell.no-sidebar .doc-content {
+      max-width: 1120px;
+    }
+
+    .page-hero, .section-card {
+      background: var(--gf-card);
+      border: 1px solid var(--gf-border);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .page-hero h1 {
+      background: linear-gradient(95deg, #ffffff 10%, #c7d2fe 58%, #67e8f9 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .page-hero p.lead { color: #cbd5e1; }
+    .section-head h2 { color: #f8fafc; }
+    .section-head .text-secondary { color: #94a3b8 !important; }
+
+    .chip-key {
+      background: rgba(99, 102, 241, 0.2);
+      color: #c7d2fe;
+      border-color: rgba(129, 140, 248, 0.38);
+    }
+    .chip-ok {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border-color: rgba(52, 211, 153, 0.36);
+    }
+
+    .story-step-card {
+      background: var(--gf-card-alt);
+      border: 1px solid var(--gf-border);
+    }
+    .story-step-card .step-tag {
+      background: rgba(34, 211, 238, 0.14);
+      color: #67e8f9;
+      border: 1px solid rgba(34, 211, 238, 0.3);
+    }
+    .story-step-card h3 { color: #fff; }
+    .story-step-card p { color: #cbd5e1; }
+
+    code {
+      color: #a5f3fc;
+    }
+
+    pre.study-code {
+      background: #070b14;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      color: #e2e8f0;
+    }
+    pre.study-code code { color: inherit; }
+
+    .study-table th {
+      background: rgba(30, 41, 59, 0.65);
+      color: #cbd5e1;
+      border-bottom-color: rgba(148, 163, 184, 0.2);
+    }
+    .study-table td {
+      color: #e2e8f0;
+      border-bottom-color: rgba(148, 163, 184, 0.14);
+    }
+    .study-table code {
+      background: rgba(99, 102, 241, 0.2);
+      color: #c7d2fe;
+      border: 1px solid rgba(129, 140, 248, 0.25);
+    }
+
+    .note-box.info {
+      background: rgba(6, 182, 212, 0.1);
+      border-color: rgba(34, 211, 238, 0.3);
+      color: #cffafe;
+    }
+
+    .prev-next a {
+      background: var(--gf-card);
+      border-color: var(--gf-border);
+      color: #e2e8f0;
+    }
+    .prev-next a:hover {
+      background: rgba(79, 70, 229, 0.24);
+      border-color: rgba(129, 140, 248, 0.5);
+    }
+    .prev-next a .dir { color: #94a3b8; }
+    .prev-next a .label { color: #a5f3fc; }
+
+    .doc-footer {
+      border-top-color: rgba(148, 163, 184, 0.14);
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <header class="doc-topbar">
+    <div class="doc-topbar-left">
+      <div class="doc-crumb">
+        <a href="../index.html"><i class="bi bi-house-door"></i> Home</a>
+        <span>/</span>
+        <span class="current">Global Scope Function</span>
+      </div>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <a class="hub-btn" href="../../index.html"><i class="bi bi-layers"></i> Versions</a>
+      <button type="button" class="hub-btn" data-examples-menu><i class="bi bi-grid-3x3-gap"></i> Examples <i class="bi bi-chevron-down" style="font-size:.66rem;opacity:.75"></i></button>
+    </div>
+  </header>
+
+  <div class="doc-shell no-sidebar">
+    <main class="doc-content">
+      <section class="page-hero">
+        <div class="page-eyebrow">
+          <span class="chip chip-key">window.ks.jsonRenderers.build.simple.render</span>
+          <span class="chip chip-ok"><i class="bi bi-check-circle-fill"></i> Auto-Registered on Load</span>
+        </div>
+        <h1>How to Use the Global Scope Function</h1>
+        <p class="lead">
+          You don’t need npm installs or component imports inside your HTML pages.
+          Load one script tag once — it attaches a single global function to <code>window.ks</code>
+          that builds any UI recipe directly into your target element.
+        </p>
+      </section>
+
+      <section class="engine-top-wrap" aria-label="1 Engine global flow diagram">
+        <div class="v2-stage-grid">
+          <div class="v2-panel">
+            <div class="v2-panel-head">
+              <span><span class="v2-dots"><span></span><span></span><span></span></span>Show/index.js</span>
+              <span class="v2-badge-soft">global call</span>
+            </div>
+            <div class="v2-panel-body">
+<pre class="v2-code"><code><span class="obj">window.ks.jsonRenderers.build.simple</span>.<span class="fn">render</span>({
+  <span class="prop">mainKey</span>: <span id="code-main" class="hl">"table"</span>,
+  <span class="prop">subKey</span>:  <span id="code-sub" class="hl">"simple"</span>,
+  <span class="prop">raka</span>:    <span id="code-raka" class="str">{ data, columns }</span>,
+  <span class="prop">targetHtmlId</span>:   <span class="str">"form-container"</span>,
+  <span class="prop">appendPosition</span>: <span class="str">"replace"</span>,
+  <span class="prop">showLog</span>:        <span class="obj">false</span>
+});</code></pre>
+            </div>
+          </div>
+
+          <div class="v2-arrow" aria-hidden="true"></div>
+
+          <div class="v2-core" id="engine-core" role="button" tabindex="0" title="Click to switch preview">
+            <div class="v2-core-ring"><i class="bi bi-cpu"></i></div>
+            <div class="v2-core-title">window.ks</div>
+            <div class="v2-core-sub">1 Engine · Zero HTML<br>click to switch</div>
+          </div>
+
+          <div class="v2-arrow" aria-hidden="true"></div>
+
+          <div class="v2-panel">
+            <div class="v2-panel-head">
+              <span><i class="bi bi-window-stack me-1"></i> Live Output</span>
+              <span id="preview-tag" class="v2-badge-soft">table.simple</span>
+            </div>
+            <div class="v2-panel-body">
+              <div class="v2-ui-canvas">
+                <div class="v2-ui-view active" data-main='"table"' data-sub='"simple"' data-raka="{ data, columns }" data-tag="table.simple">
+                  <table class="mini-table">
+                    <thead><tr><th>Patient Name</th><th>Mobile</th><th>City</th></tr></thead>
+                    <tbody>
+                      <tr><td>Subba Rao</td><td>9876543210</td><td>Hyderabad</td></tr>
+                      <tr><td>Lakshmi Devi</td><td>9123456789</td><td>Vijayawada</td></tr>
+                      <tr><td>Arjun Reddy</td><td>9988776655</td><td>Bengaluru</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="v2-ui-view" data-main='"form"' data-sub='"simple"' data-raka="{ columns }" data-tag="form.simple">
+                  <div class="mini-form">
+                    <div class="mini-form-title">Data Entry Form</div>
+                    <div class="mini-field"><label>Patient Name</label><div class="inp">Enter patientName...</div></div>
+                    <div class="mini-field"><label>Mobile</label><div class="inp">Enter mobile...</div></div>
+                    <div class="mini-form-btns"><span class="mini-btn sec">Reset</span><span class="mini-btn pri">Submit</span></div>
+                  </div>
+                </div>
+                <div class="v2-ui-view" data-main='"menu"' data-sub='"cards"' data-raka="{ items }" data-tag="menu.cards">
+                  <div class="mini-cards">
+                    <div class="mini-card"><h6>Tables</h6><p>Display rows &amp; columns.</p><span>Open</span></div>
+                    <div class="mini-card"><h6>Forms</h6><p>Create data entry UIs.</p><span>Open</span></div>
+                    <div class="mini-card"><h6>Selects</h6><p>Dynamic dropdowns.</p><span>Open</span></div>
+                  </div>
+                </div>
+                <div class="v2-ui-view" data-main='"menu"' data-sub='"bs5"' data-raka="{ items }" data-tag="menu.bs5">
+                  <div class="mini-header">
+                    <span class="mini-header-logo"><i class="bi bi-bootstrap-fill"></i></span>
+                    <div class="mini-header-nav">
+                      <div class="mini-header-item"><i class="bi bi-house"></i>Home</div>
+                      <div class="mini-header-item"><i class="bi bi-table"></i>Items</div>
+                      <div class="mini-header-item"><i class="bi bi-file-bar-graph"></i>Reports</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="v2-ui-view" data-main='"accordion"' data-sub='"simple"' data-raka="{ items }" data-tag="accordion.simple">
+                  <div class="mini-acc">
+                    <div class="mini-acc-item">
+                      <div class="mini-acc-head open"><span>What is window.ks?</span><i class="bi bi-chevron-up"></i></div>
+                      <div class="mini-acc-body">One global engine loaded once — powering every page you build.</div>
+                    </div>
+                    <div class="mini-acc-item">
+                      <div class="mini-acc-head"><span>How many recipes inside?</span><i class="bi bi-chevron-down"></i></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-head">
+          <h2>The Simple Story: How to Use the Global Scope Function</h2>
+          <a href="global-function-usage.html" class="hub-btn"><i class="bi bi-code-slash"></i> Full Code Guide →</a>
+        </div>
+        <div class="story-steps">
+          <div class="story-step-card">
+            <span class="step-tag">Step 1 · Load Once</span>
+            <h3>One script tag</h3>
+            <p>Drop the CDN module script into your HTML once. Behind the scenes, it wakes up <code>window.ks</code> automatically — no npm setup or build step required.</p>
+          </div>
+          <div class="story-step-card">
+            <span class="step-tag">Step 2 · Hand Over Data</span>
+            <h3>Keep pages clean</h3>
+            <p>Instead of writing repeated HTML markup, place one empty container and prepare your plain JSON data from a file or API.</p>
+          </div>
+          <div class="story-step-card">
+            <span class="step-tag">Step 3 · Call Globally</span>
+            <h3>Let the engine paint</h3>
+            <p>Invoke <code>window.ks.jsonRenderers.build.simple.render()</code> — tell it the recipe name and watch the finished UI appear instantly.</p>
+          </div>
+        </div>
+        <div class="note-box info mt-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <span>Ready to copy the exact HTML, JS signature, parameter table, and registration source?</span>
+          <a href="global-function-usage.html" class="fw-bold text-decoration-none" style="color:#67e8f9">Open Usage &amp; Code Guide <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </section>
+
+      <div class="prev-next">
+        <a href="../index.html"><div class="dir">← Previous</div><div class="label">Back to Story</div></a>
+        <a class="next" href="global-function-usage.html"><div class="dir">Next →</div><div class="label">Usage &amp; Code Guide</div></a>
+      </div>
+
+      <footer class="doc-footer">
+        <span>json-renderers-build-simple v1.5.2 · Study Documentation v2</span>
+        <span>KeshavSoft · MIT License</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../assets/study.js"></script>
+  <script>
+    const views = Array.from(document.querySelectorAll(".v2-ui-view"));
+    const mainEl = document.getElementById("code-main");
+    const subEl = document.getElementById("code-sub");
+    const rakaEl = document.getElementById("code-raka");
+    const tagEl = document.getElementById("preview-tag");
+    const coreEl = document.getElementById("engine-core");
+    let current = 0;
+
+    const select = (next) => {
+      current = (next + views.length) % views.length;
+      const v = views[current];
+      views.forEach((el, i) => el.classList.toggle("active", i === current));
+      mainEl.textContent = v.dataset.main;
+      subEl.textContent = v.dataset.sub;
+      rakaEl.textContent = v.dataset.raka;
+      tagEl.textContent = v.dataset.tag;
+      [mainEl, subEl].forEach((el) => {
+        el.classList.remove("flash");
+        void el.offsetWidth;
+        el.classList.add("flash");
+        setTimeout(() => el.classList.remove("flash"), 420);
+      });
+    };
+
+    let timer = setInterval(() => select(current + 1), 3400);
+    const bump = () => {
+      clearInterval(timer);
+      select(current + 1);
+      timer = setInterval(() => select(current + 1), 3400);
+    };
+    coreEl.addEventListener("click", bump);
+    coreEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); bump(); }
+    });
+  </script>
+</body>
+</html>
