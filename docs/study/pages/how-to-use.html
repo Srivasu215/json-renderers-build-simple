@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Use This Repo — json-renderers-build-simple</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../assets/study.css" rel="stylesheet">
+</head>
+<body>
+  <header class="doc-topbar">
+    <div class="doc-topbar-left">
+      <button id="doc-menu-btn" class="doc-menu-btn" type="button" aria-label="Toggle navigation"><i class="bi bi-list"></i></button>
+      <div class="doc-crumb">
+        <a href="../index.html"><i class="bi bi-house-door"></i> Home</a>
+        <span>/</span>
+        <span class="current">How to Use This Repo</span>
+      </div>
+    </div>
+    <div class="d-flex gap-2">
+      <a class="hub-btn" href="examples.html"><i class="bi bi-grid-3x3-gap"></i> Examples</a>
+      <a class="hub-btn" href="../index.html"><i class="bi bi-house-door"></i> Home</a>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <aside id="study-sidebar" class="doc-sidebar"></aside>
+    <main class="doc-content">
+      <section class="page-hero">
+        <div class="page-eyebrow">
+          <span class="chip chip-key">v1.5.2</span>
+          <span class="chip chip-key">type: "module"</span>
+          <span class="chip chip-ok"><i class="bi bi-check-circle-fill"></i> Active Entry: src/v5/index.js</span>
+        </div>
+        <h1>How to Use <code>json-renderers-build-simple</code></h1>
+        <p class="lead">
+          <code>json-renderers-build-simple</code> is a tiny headless wrapper (only 27 lines in <code>src/v5/index.js</code>)
+          that connects KeshavSoft’s declarative recipe engine (<code>json-renderers-run-instructions</code>) to the DOM
+          builder (<code>@keshavsoft/json-to-dom</code>). Give it a recipe name and JSON data — it builds the DOM for you.
+        </p>
+      </section>
+
+      <section class="section-card">
+        <div class="section-head">
+          <h2>1. What’s in <code>package.json</code> (Exact Facts)</h2>
+        </div>
+        <p class="text-secondary small">
+          Both <code>README.md</code> and the old <code>docs/index.html</code> still describe the older <strong>v2</strong> API (<code>selectOptionsOnly</code>).
+          Here is what the repository actually declares and exports today:
+        </p>
+        <div class="table-responsive">
+          <table class="study-table">
+            <thead><tr><th>Field</th><th>Value</th><th>What It Means</th></tr></thead>
+            <tbody>
+              <tr><td><code>name</code></td><td><code>json-renderers-build-simple</code></td><td>npm package name (MIT License, author: KeshavSoft)</td></tr>
+              <tr><td><code>version</code></td><td><code>1.5.2</code></td><td>Current published version (note: <code>src/v5/register/meta.js</code> still reports <code>1.5.1</code>)</td></tr>
+              <tr><td><code>type</code></td><td><code>module</code></td><td>Pure ES module package</td></tr>
+              <tr><td><code>main</code> / <code>exports["."]</code></td><td><code>./src/index.js</code></td><td>Re-exports everything from <code>./src/v5/index.js</code></td></tr>
+              <tr><td><code>files</code></td><td><code>["src", "docs", "README.md"]</code></td><td>Files included in npm package tarballs</td></tr>
+              <tr><td><code>scripts.build</code></td><td><code>npx @keshavsoft/build-cli</code></td><td>Bundles <code>src/index.js</code> into browser ES modules under <code>docs/dist/</code></td></tr>
+              <tr><td><code>homepage</code></td><td><a href="https://keshavsoft.github.io/json-renderers-build-simple/" target="_blank" rel="noreferrer">keshavsoft.github.io/json-renderers-build-simple/</a></td><td>GitHub Pages site serving <code>docs/</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="h6 fw-bold mt-4 mb-2">Dependencies Declared in <code>package.json</code></h3>
+        <div class="table-responsive">
+          <table class="study-table">
+            <thead><tr><th>Package</th><th><code>package.json</code> Range</th><th>Version Inside <code>docs/dist/v5/min.js</code></th><th>Role</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><code>@keshavsoft/json-to-dom</code></td>
+                <td><code>^43.1.1</code></td>
+                <td><code>42.1.4</code> (v43 source path bundled)</td>
+                <td>Turns JSON element specs into real DOM nodes and mounts them into <code>targetHtmlId</code>.</td>
+              </tr>
+              <tr>
+                <td><code>declarative-spec</code></td>
+                <td><code>^1.11.2</code></td>
+                <td><code>1.10.1</code> (definitions <code>1.11.1</code>)</td>
+                <td>Supplies the Bootstrap 5 base shells, item templates, and recipe definitions map.</td>
+              </tr>
+              <tr>
+                <td><code>json-renderers-run-instructions</code></td>
+                <td><code>^1.24.3</code></td>
+                <td><code>1.24.1</code></td>
+                <td>Executes the single/multi transform instructions that fill a base spec with your JSON data.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-box info mt-3">
+          <strong>Why the bundle versions are slightly behind <code>package.json</code>:</strong>
+          <code>docs/dist/v5/min.js</code> was built right before the v1.5.2 dependency bump commit.
+          Running <code>npm install &amp;&amp; npm run build</code> refreshes the bundle with the latest minor versions.
+        </div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-head">
+          <h2>2. The Rendering Pipeline (How One Call Works)</h2>
+        </div>
+        <div class="pipeline-row">
+          <div class="pipeline-box">
+            <div class="pkg">Your Call</div>
+            <div class="role"><code>mainKey</code>, <code>subKey</code>, <code>raka</code>, <code>targetHtmlId</code></div>
+          </div>
+          <div class="pipeline-box">
+            <div class="pkg">src/v5/index.js</div>
+            <div class="role">Thin public <code>render()</code> adapter + global registration</div>
+          </div>
+          <div class="pipeline-box">
+            <div class="pkg">json-renderers-run-instructions</div>
+            <div class="role">Looks up recipe &amp; runs transform steps</div>
+          </div>
+          <div class="pipeline-box">
+            <div class="pkg">declarative-spec</div>
+            <div class="role">Provides base HTML-as-JSON shell &amp; templates</div>
+          </div>
+          <div class="pipeline-box">
+            <div class="pkg">@keshavsoft/json-to-dom</div>
+            <div class="role">Creates real DOM nodes &amp; appends to page</div>
+          </div>
+        </div>
+
+        <h3 class="h6 fw-bold mt-4 mb-2">Exact Source of <code>src/v5/index.js</code></h3>
+        <div class="code-block-wrap">
+<pre class="study-code"><code>import runInstructions from "json-renderers-run-instructions";
+import appendToDom from "@keshavsoft/json-to-dom";
+import registerGlobal from "./register/index.js";
+
+const render = ({
+    mainKey,
+    subKey,
+    raka,
+    targetHtmlId,
+    appendPosition,
+    showLog
+}) =&gt; {
+    const spec = runInstructions({
+        instructionMainKey: mainKey,
+        instructionSubKey: subKey,
+        data: raka
+    });
+
+    appendToDom({
+        jsonSpec: spec,
+        targetHtmlId, appendPosition, showLog
+    });
+};
+
+export default render;
+
+registerGlobal(render);</code></pre>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-head">
+          <h2>3. <code>render(config)</code> Parameter Reference</h2>
+        </div>
+        <div class="table-responsive">
+          <table class="study-table">
+            <thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>mainKey</code></td><td>Yes</td><td>Component family: <code>table</code>, <code>form</code>, <code>select</code>, <code>menu</code>, <code>card</code>, <code>list</code>, <code>accordion</code>, <code>dataList</code>, or <code>searchInput</code>.</td></tr>
+              <tr><td><code>subKey</code></td><td>Yes</td><td>Variant inside that family (for example <code>simple</code>, <code>headerOnly</code>, <code>optionsOnly</code>, <code>bs5</code>, <code>flush</code>).</td></tr>
+              <tr><td><code>raka</code></td><td>Yes</td><td>The JSON payload passed directly as <code>data</code> to <code>runInstructions()</code>. Shape depends on the recipe.</td></tr>
+              <tr><td><code>targetHtmlId</code></td><td>Yes</td><td>The <code>id</code> of an existing container element in your HTML page.</td></tr>
+              <tr><td><code>appendPosition</code></td><td>No</td><td>Passed to <code>appendToDom</code> (e.g., <code>"replace"</code> clears the target before inserting).</td></tr>
+              <tr><td><code>showLog</code></td><td>No</td><td>Boolean flag enabling diagnostic logs inside the DOM layer.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-head">
+          <h2>4. Quick Start (Two Ways to Use It)</h2>
+        </div>
+        <h3 class="h6 fw-bold mb-2">Option A — Browser CDN Script (Recommended / No Build Step)</h3>
+        <div class="code-block-wrap mb-3">
+<pre class="study-code"><code>&lt;!-- 1. Target container --&gt;
+&lt;div id="form-container"&gt;&lt;/div&gt;
+
+&lt;!-- 2. Load the v5 CDN bundle --&gt;
+&lt;script type="module" src="https://keshavsoft.github.io/json-renderers-build-simple/dist/v5/min.js"&gt;&lt;/script&gt;
+
+&lt;!-- 3. Run your page script --&gt;
+&lt;script type="module" src="./index.js"&gt;&lt;/script&gt;</code></pre>
+        </div>
+        <div class="code-block-wrap mb-4">
+<pre class="study-code"><code>// index.js
+import columns from "./data/columns.json" with { type: "json" };
+
+async function start() {
+  const res = await fetch("http://localhost:3005/read");
+  const data = await res.json();
+
+  window.ks.jsonRenderers.build.simple.render({
+    mainKey: "table",
+    subKey: "simple",
+    raka: { data, columns },
+    targetHtmlId: "form-container",
+    appendPosition: "replace",
+    showLog: false
+  });
+}
+
+start();</code></pre>
+        </div>
+
+        <h3 class="h6 fw-bold mb-2">Option B — Install via npm (ES Modules)</h3>
+        <div class="code-block-wrap mb-3">
+<pre class="study-code"><code>npm install json-renderers-build-simple</code></pre>
+        </div>
+        <div class="code-block-wrap">
+<pre class="study-code"><code>import render from "json-renderers-build-simple";
+
+render({
+  mainKey: "list",
+  subKey: "group",
+  raka: {
+    items: [
+      { text: "Tables", badge: "7" },
+      { text: "Cards", badge: "4" }
+    ]
+  },
+  targetHtmlId: "form-container",
+  appendPosition: "replace"
+});</code></pre>
+        </div>
+
+        <div class="note-box warn mt-3">
+          <strong>Important note for samples in <code>samples/v3</code> and <code>samples/v4</code>:</strong>
+          Some older sample files call <code>render({ mainKey, subKey, data, columns, ... })</code> (the v3 signature).
+          In the current <strong>v5</strong> entry point (<code>src/v5/index.js</code>), you must wrap those inside <code>raka: { columns, data }</code>.
+        </div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-head">
+          <h2>5. Evolution: From v1 to v5</h2>
+        </div>
+        <div class="table-responsive">
+          <table class="study-table">
+            <thead><tr><th>Version</th><th>Location</th><th>Signature</th><th>Story</th></tr></thead>
+            <tbody>
+              <tr><td><strong>v1</strong></td><td><code>archive/src/v1/</code></td><td><code>render({ type, columns, data, options })</code></td><td>Manual <code>RENDERER_MAP</code> returning spec objects (used <code>json-renderers-guard</code>).</td></tr>
+              <tr><td><strong>v2</strong></td><td><code>archive/src/v2/</code> · <code>docs/dist/v2/min.js</code></td><td><code>render({ type: "selectOptionsOnly", raka, targetHtmlId })</code></td><td>Simplified to only <code>selectOptionsOnly</code>. This is what the old <code>docs/index.html</code> documents.</td></tr>
+              <tr><td><strong>v3</strong></td><td><code>archive/src/v3/</code> · <code>docs/dist/v3/min.js</code></td><td><code>render({ mainKey, subKey, data, columns, targetHtmlId })</code></td><td>Switched to <code>json-renderers-run-instructions</code> so any component could be built declaratively.</td></tr>
+              <tr><td><strong>v4</strong></td><td><code>archive/src/v4/</code> · <code>docs/dist/v4/min.js</code></td><td><code>render({ mainKey, subKey, raka, targetHtmlId })</code></td><td>Unified <code>{ columns, data }</code> into a single generic <code>raka</code> payload.</td></tr>
+              <tr><td><strong>v5</strong></td><td><code>src/v5/</code> · <code>docs/dist/v5/min.js</code></td><td><code>render({ mainKey, subKey, raka, targetHtmlId, appendPosition, showLog })</code></td><td>Current public export (<code>src/index.js</code>). Powers every live demo in this Study Hub!</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-head">
+          <h2>6. Browser Globals Registered by <code>docs/dist/v5/min.js</code></h2>
+        </div>
+        <p class="text-secondary small">When loaded via <code>&lt;script type="module" src=".../dist/v5/min.js"&gt;</code>, the bundle registers these globals on <code>globalThis.ks</code>:</p>
+        <div class="code-block-wrap">
+<pre class="study-code"><code>globalThis.ks.jsonRenderers.build.simple   // { meta, render }
+globalThis.ks.jsonRenderers.runInstructions // { steps, render }
+globalThis.ks.declarative.definitions       // { meta, data } — all 9 families / 26 variants
+globalThis.ks.declarative.spec              // { meta, data } — base specs &amp; item templates
+globalThis.ks.jsonToDom                     // { meta, appendToDom }
+globalThis.ks.transformer.funcs             // primitive &amp; oneDimension transformers</code></pre>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-head">
+          <h2>7. Complete Matrix: All 9 Families &amp; 26 Variants</h2>
+        </div>
+        <div class="table-responsive">
+          <table class="study-table">
+            <thead><tr><th>Family (<code>mainKey</code>)</th><th>Variants (<code>subKey</code>)</th><th>Status</th><th>Overview Page</th></tr></thead>
+            <tbody>
+              <tr><td><code>table</code></td><td><code>simple</code>, <code>headerOnly</code>, <code>bodyOnly</code>, <code>withFooter</code>, <code>simpleSortable</code>, <code>simpleWithSearch</code>, <code>full</code></td><td><span class="chip chip-ok">6 OK</span> <span class="chip chip-wip">1 WIP</span></td><td><a href="table.html">table.html →</a></td></tr>
+              <tr><td><code>form</code></td><td><code>simple</code>, <code>simpleWithForm</code></td><td><span class="chip chip-ok">2 OK</span></td><td><a href="form.html">form.html →</a></td></tr>
+              <tr><td><code>select</code></td><td><code>simple</code>, <code>optionsOnly</code></td><td><span class="chip chip-ok">2 OK</span></td><td><a href="select.html">select.html →</a></td></tr>
+              <tr><td><code>menu</code></td><td><code>simple</code>, <code>cards</code>, <code>bs5</code>, <code>bs5Responsive</code></td><td><span class="chip chip-ok">3 OK</span> <span class="chip chip-wip">1 WIP</span></td><td><a href="menu.html">menu.html →</a></td></tr>
+              <tr><td><code>card</code></td><td><code>simple</code>, <code>withHeader</code>, <code>withFooter</code>, <code>imageTop</code></td><td><span class="chip chip-ok">3 OK</span> <span class="chip chip-partial">1 Partial</span></td><td><a href="card.html">card.html →</a></td></tr>
+              <tr><td><code>list</code></td><td><code>simple</code>, <code>group</code>, <code>ordered</code></td><td><span class="chip chip-ok">3 OK</span></td><td><a href="list.html">list.html →</a></td></tr>
+              <tr><td><code>accordion</code></td><td><code>simple</code>, <code>flush</code></td><td><span class="chip chip-ok">2 OK</span></td><td><a href="accordion.html">accordion.html →</a></td></tr>
+              <tr><td><code>dataList</code></td><td><code>simple</code></td><td><span class="chip chip-ok">1 OK</span></td><td><a href="datalist.html">datalist.html →</a></td></tr>
+              <tr><td><code>searchInput</code></td><td><code>simple</code></td><td><span class="chip chip-partial">1 Partial</span></td><td><a href="search-input.html">search-input.html →</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="prev-next">
+        <a href="examples.html"><div class="dir">← Previous</div><div class="label">All Examples Gallery</div></a>
+        <a class="next" href="table.html"><div class="dir">Next →</div><div class="label">Table Examples (7 variants)</div></a>
+      </div>
+
+      <footer class="doc-footer">
+        <span>json-renderers-build-simple v1.5.2 · Study Documentation</span>
+        <span>Built from verified <code>package.json</code>, <code>src/v5/</code>, and <code>docs/dist/v5/min.js</code></span>
+      </footer>
+    </main>
+  </div>
+  <script type="module" src="../assets/study.js"></script>
+</body>
+</html>

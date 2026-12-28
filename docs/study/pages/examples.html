@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All Examples — json-renderers-build-simple Study</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../assets/study.css" rel="stylesheet">
+  
+</head>
+<body>
+  <header class="doc-topbar">
+    <div class="doc-topbar-left">
+      <button id="doc-menu-btn" class="doc-menu-btn" type="button" aria-label="Toggle navigation"><i class="bi bi-list"></i></button>
+      <div class="doc-crumb"><a href="../index.html"><i class="bi bi-house-door"></i> Home</a><span>/</span><span class="current">Examples</span></div>
+    </div>
+    <div class="d-flex gap-2">
+      <a class="hub-btn" href="examples.html"><i class="bi bi-grid-3x3-gap"></i> Examples</a>
+      <a class="hub-btn" href="how-to-use.html"><i class="bi bi-book"></i> How to Use</a>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <aside id="study-sidebar" class="doc-sidebar"></aside>
+    <main class="doc-content">
+      
+    <section class="page-hero">
+      <div class="page-eyebrow">
+        <span class="chip chip-key">9 UI Families</span>
+        <span class="chip chip-key">26 Examples</span>
+        <span class="chip chip-ok"><i class="bi bi-check-circle-fill"></i> 24 Working / Partial</span>
+        <span class="chip chip-wip"><i class="bi bi-slash-circle-fill"></i> 2 WIP</span>
+      </div>
+      <h1>All Examples</h1>
+      <p class="lead">
+        Pick any example below to see its complete step-by-step setup (<code>index.html</code> CDN + local JSON / <code>fetch()</code> + <code>index.js</code>)
+        along with a live interactive preview you can edit right in your browser.
+      </p>
+    </section>
+
+    <div class="gallery-toolbar">
+      <input id="gallery-search" type="search" class="gallery-search" placeholder="Search examples (e.g. table simple, form, bs5)...">
+      <div class="filter-pills"><button type="button" class="filter-pill active" data-filter="all">All (26)</button><button type="button" class="filter-pill" data-filter="table">Table (7)</button><button type="button" class="filter-pill" data-filter="form">Form (2)</button><button type="button" class="filter-pill" data-filter="select">Select (2)</button><button type="button" class="filter-pill" data-filter="menu">Menu (4)</button><button type="button" class="filter-pill" data-filter="card">Card (4)</button><button type="button" class="filter-pill" data-filter="list">List (3)</button><button type="button" class="filter-pill" data-filter="accordion">Accordion (2)</button><button type="button" class="filter-pill" data-filter="standalone">DataList &amp; Search (2)</button></div>
+    </div>
+
+    
+      <section class="section-card gallery-group" data-group="table">
+        <div class="section-head">
+          <h2><i class="bi bi-table me-2 text-primary"></i>Table <span class="text-secondary fw-normal small">(7 variants)</span></h2>
+          <a href="table.html" class="hub-btn">Overview <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="variant-grid">
+      <a class="variant-card" href="table-simple.html" data-search="table simple table simple standard bootstrap table with colgroup, thead, and tbody.">
+        <div>
+          <h3><span>Table Simple</span><span class="chip chip-ok">Working</span></h3>
+          <div class="my-2"><code>table.simple</code></div>
+          <p>Standard Bootstrap table with colgroup, thead, and tbody.</p>
+        </div>
+        <span class="hub-card-link">Open code &amp; live preview <i class="bi bi-arrow-right"></i></span>
+      </a>
+      <a class="variant-card" href="table-header-only.html" data-search="table headeronly table header only renders only colgroup and thead without any body rows.">
+        <div>
+          <h3><span>Table Header Only</span><span class="chip chip-ok">Working</span></h3>
+          <div class="my-2"><code>table.headerOnly</code></div>
+          <p>Renders only colgroup and thead without any body rows.</p>
+        </div>
+        <span class="hub-card-link">Open code &amp; live preview <i class="bi bi-arrow-right"></i></span>
+      </a>
+      <a class="variant-card" href="table-body-only.html" data-search="table bodyonly table body only renders a table shell with only tbody rows (no header).">
+        <div>
+          <h3><span>Table Body Only</span><span class="chip chip-ok">Working</span></h3>
+          <div class="my-2"><code>table.bodyOnly</code></div>
+          <p>Renders a table shell with only tbody rows (no header).</p>
+        </div>
+        <span class="hub-card-link">Open code &amp; live preview <i class="bi bi-arrow-right"></i></span>
+      </a>
+      <a class="variant-card" href="table-with-footer.html" data-search="table withfooter table with footer adds a tfoot row of input controls below the table body.">
+        <div>
+          <h3><span>Table With Footer</span><span class="chip chip-ok">Working</span></h3>
+          <div class="my-2"><code>table.withFooter</code></div>
+          <p>Adds a tfoot row of input controls below the table body.</p>
+        </div>
+        <span class="hub-card-link">Open code &amp; live preview <i class="bi bi-arrow-right"></i></span>
+      </a>
+      <a class="variant-card" href="table-simple-sortable.html" data-search="table simplesortable table simple sortable clickable headers with sort indicators (⇅) and data-sort-order.">
+        <div>
+          <h3><span>Table Simple Sortable</span><span class="chip chip-ok">Working</span></h3>
+          <div class="my-2"><code>table.simpleSortable</code></div>
+          <p>Clickable headers with sort indicators (⇅) and data-sort-order.</p>
+        </div>
+        <span class="hub-card-link">Open code &amp; live preview <i class="bi bi-arrow-right"></i></span>
+      </a>
+      <a class="variant-card" href="table-simple-with-search.html" data-search="table simplewithsearch table simple with search prepends a search toolbar slot above a standard simple table.">
+        <div>
+          <h3><span>Table Simple With Search</span><span class="chip chip-ok">Working</span></h3>
+          <div class="my-2"><code>table.simpleWithSearch</code></div>
+          <p>Prepends a search toolbar slot above a standard simple table.</p>
+        </div>
+        <span class="hub-card-link">Open code &amp; live preview <i class="bi bi-arrow-right"></i></span>
+      </a>
+      <a class="variant-card" href="table-full.html" data-search="table full table full (wip) planned all-in-one table with footer, search, serial column, and action buttons.">
+        <div>
+          <h3><span>Table Full (WIP)</span><span class="chip chip-wip">WIP</span></h3>
+          <div class="my-2"><code>table.full</code></div>
+          <p>Planned all-in-one table with footer, search, serial column, and action buttons.</p>
+        </div>
+        <span class="hub-card-link">Open code &amp; live preview <i class="bi bi-arrow-right"></i></span>
+      </a></div>
+      </section>
+      <section class="section-card gallery-group" data-group="form">
+        <div class="section-head">
+          <h2><i class="bi bi-ui-checks me-2 text-primary"></i>Form <span class="text-secondary fw-normal small">(2 variants)</span></h2>
+          <a href="form.html" class="hub-btn">Overview <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="variant-grid">
+      <a class="variant-card" href="form-simple.html" data-search="form simple form simple card-wrapped bootstrap form with labeled text inputs, reset, and submit.">
+        <div>
+          <h3><span>Form Simple</span><span class="chip chip-ok">Working</span></h3>
+          <div class="my-2"><code>form.simple</code></div>
+          <p>Card-wrapped Bootstrap form with labeled text inputs, Reset, and Submit.</p>
+        </div>
+        <span class="hub-card-link">Open code &amp; live preview <i class="bi bi-arrow-right"></i></span>
+      </a>
+      <a class="variant-card" href="form-simple-with-form.html" data-search="form simplewithform form simple with form card form variant using form-simple-with-form element ids.">
+        <div>
+          <h3><span>Form Simple With Form</span><span class="chip chip-ok">Working</span></h3>
+          <div class="my-2"><code>form.simpleWithForm</code></div>
+          <p>Card form variant using form-simple-with-form element IDs.</p>
+        </div>
+        <span class="hub-card-link">Open code &amp; live preview <i class="bi bi-arrow-right"></i></span>
+      </a></div>
+      </section>
+      <section class="section-card gallery-group" data-group="select">
+        <div class="section-head">
+          <h2><i class="bi bi-menu-button-wide me-2 text-primary"></i>Select <span class="text-secondary fw-normal small">(2 variants)</span></h2>
+          <a href="select.html" class="hub-btn">Overview <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="variant-grid">
+      <a class="variant-card" href="select-simple.html" data-search="select simple select simple builds a complete bootstrap &amp;lt;select&amp;gt; element populated with &amp;lt;option&amp;gt;s.">
+        <div>
+          <h3><span>Select Simple</span><span class="chip chip-ok">Working</span></h3>
+          <div class="my-2"><code>select.simple</code></div>
+          <p>Builds a complete Bootstrap &lt;select&gt; element populated with &lt;option&gt;s.</p>
+        </div>
+        <span class="hub-card-link">Open code &amp; live preview <i class="bi bi-arrow-right"></i></span>
+      </a>
+      <a class="variant-card" href="select-options-only.html" data-search="select optionsonly select options only generates only &amp;lt;option&amp;gt; elements to insert into an existing &amp;lt;select&amp;gt;.">
+        <div>
+          <h3><span>Select Options Only</span><span class="chip chip-ok">Working</span></h3>
+          <div class="my-2"><code>select.optionsOnly</code></div>
+          <p>Generates only &lt;option&gt; elements to insert into an existing &lt;select&gt;.</p>
+        </div>
+        <span class="hub-card-link">Open code &amp; live preview <i class="bi bi-arrow-right"></i></span>
+      </a></div>
+      </section>
+      <section class="section-card gallery-group" data-group="menu">
+        <div class="section-head">
+          <h2><i class="bi bi-compass me-2 text-primary"></i>Menu <span class="text-secondary fw-normal small">(4 variants)</span></h2>
+          <a href="menu.html" class="hub-btn">Overview <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="variant-grid">
+      <a class="variant-card" href="menu-simple.html" data-search="menu simple menu simple vertical bootstrap nav-pills list inside a bordered white card.">
+        <div>
+          <h3><span>Menu Simple</span><span class="chip chip-ok">Working</span></h3>
+          <div class="my-2"><code>menu.simple</code></div>
+          <p>Vertical Bootstrap nav-pills list inside a bordered white card.</p>
+        </div>
+        <span class="hub-card-link">Open code &amp; live preview <i class="bi bi-arrow-right"></i></span>
+      </a>
+      <a class="variant-card" href="menu-cards.html" data-search="menu cards menu cards responsive 3-column grid of navigation cards with cta buttons.">
+        <div>
+          <h3><span>Menu Cards</span><span class="chip chip-ok">Working</span></h3>
+          <div class="my-2"><code>menu.cards</code></div>
+          <p>Responsive 3-column grid of navigation cards with CTA buttons.</p>
+        </div>
+        <span class="hub-card-link">Open code &amp; live preview <i class="bi bi-arrow-right"></i></span>
+      </a>
+      <a class="variant-card" href="menu-bs5.html" data-search="menu bs5 menu bootstrap 5 header dark bootstrap 5 top navbar with bootstrap icons above each label.">
+        <div>
+          <h3><span>Menu Bootstrap 5 Header</span><span class="chip chip-ok">Working</span></h3>
+          <div class="my-2"><code>menu.bs5</code></div>
+          <p>Dark Bootstrap 5 top navbar with Bootstrap Icons above each label.</p>
+        </div>
+        <span class="hub-card-link">Open code &amp; live preview <i class="bi bi-arrow-right"></i></span>
+      </a>
+      <a class="variant-card" href="menu-bs5-responsive.html" data-search="menu bs5responsive menu bs5 responsive (wip) planned responsive variant of the bootstrap 5 dark header menu.">
+        <div>
+          <h3><span>Menu BS5 Responsive (WIP)</span><span class="chip chip-wip">WIP</span></h3>
+          <div class="my-2"><code>menu.bs5Responsive</code></div>
+          <p>Planned responsive variant of the Bootstrap 5 dark header menu.</p>
+        </div>
+        <span class="hub-card-link">Open code &amp; live preview <i class="bi bi-arrow-right"></i></span>
+      </a></div>
+      </section>
+      <section class="section-card gallery-group" data-group="card">
+        <div class="section-head">
+          <h2><i class="bi bi-card-heading me-2 text-primary"></i>Card <span class="text-secondary fw-normal small">(4 variants)</span></h2>
+          <a href="card.html" class="hub-btn">Overview <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="variant-grid">
+      <a class="variant-card" href="card-simple.html" data-search="card simple card simple minimal rounded card containing a title and body text.">
+        <div>
+          <h3><span>Card Simple</span><span class="chip chip-ok">Working</span></h3>
+          <div class="my-2"><code>card.simple</code></div>
+          <p>Minimal rounded card containing a title and body text.</p>
+        </div>
+        <span class="hub-card-link">Open code &amp; live preview <i class="bi bi-arrow-right"></i></span>
+      </a>
+      <a class="variant-card" href="card-with-header.html" data-search="card withheader card with header adds a crisp white card-header bar above the title and body.">
+        <div>
+          <h3><span>Card With Header</span><span class="chip chip-ok">Working</span></h3>
+          <div class="my-2"><code>card.withHeader</code></div>
+          <p>Adds a crisp white card-header bar above the title and body.</p>
+        </div>
+        <span class="hub-card-link">Open code &amp; live preview <i class="bi bi-arrow-right"></i></span>
+      </a>
+      <a class="variant-card" href="card-with-footer.html" data-search="card withfooter card with footer full 3-part card with header, body, and muted footer text.">
+        <div>
+          <h3><span>Card With Footer</span><span class="chip chip-ok">Working</span></h3>
+          <div class="my-2"><code>card.withFooter</code></div>
+          <p>Full 3-part card with header, body, and muted footer text.</p>
+        </div>
+        <span class="hub-card-link">Open code &amp; live preview <i class="bi bi-arrow-right"></i></span>
+      </a>
+      <a class="variant-card" href="card-image-top.html" data-search="card imagetop card image top card layout with a card-img-top slot above the body content.">
+        <div>
+          <h3><span>Card Image Top</span><span class="chip chip-partial">Partial</span></h3>
+          <div class="my-2"><code>card.imageTop</code></div>
+          <p>Card layout with a card-img-top slot above the body content.</p>
+        </div>
+        <span class="hub-card-link">Open code &amp; live preview <i class="bi bi-arrow-right"></i></span>
+      </a></div>
+      </section>
+      <section class="section-card gallery-group" data-group="list">
+        <div class="section-head">
+          <h2><i class="bi bi-list-ul me-2 text-primary"></i>List <span class="text-secondary fw-normal small">(3 variants)</span></h2>
+          <a href="list.html" class="hub-btn">Overview <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="variant-grid">
+      <a class="variant-card" href="list-simple.html" data-search="list simple list simple clean unstyled &amp;lt;ul&amp;gt; with bordered rows.">
+        <div>
+          <h3><span>List Simple</span><span class="chip chip-ok">Working</span></h3>
+          <div class="my-2"><code>list.simple</code></div>
+          <p>Clean unstyled &lt;ul&gt; with bordered rows.</p>
+        </div>
+        <span class="hub-card-link">Open code &amp; live preview <i class="bi bi-arrow-right"></i></span>
+      </a>
+      <a class="variant-card" href="list-group.html" data-search="list group list group bootstrap list-group with right-aligned pill badges.">
+        <div>
+          <h3><span>List Group</span><span class="chip chip-ok">Working</span></h3>
+          <div class="my-2"><code>list.group</code></div>
+          <p>Bootstrap list-group with right-aligned pill badges.</p>
+        </div>
+        <span class="hub-card-link">Open code &amp; live preview <i class="bi bi-arrow-right"></i></span>
+      </a>
+      <a class="variant-card" href="list-ordered.html" data-search="list ordered list ordered automatically numbered bootstrap list-group (&amp;lt;ol&amp;gt;) with badges.">
+        <div>
+          <h3><span>List Ordered</span><span class="chip chip-ok">Working</span></h3>
+          <div class="my-2"><code>list.ordered</code></div>
+          <p>Automatically numbered Bootstrap list-group (&lt;ol&gt;) with badges.</p>
+        </div>
+        <span class="hub-card-link">Open code &amp; live preview <i class="bi bi-arrow-right"></i></span>
+      </a></div>
+      </section>
+      <section class="section-card gallery-group" data-group="accordion">
+        <div class="section-head">
+          <h2><i class="bi bi-chevron-bar-expand me-2 text-primary"></i>Accordion <span class="text-secondary fw-normal small">(2 variants)</span></h2>
+          <a href="accordion.html" class="hub-btn">Overview <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="variant-grid">
+      <a class="variant-card" href="accordion-simple.html" data-search="accordion simple accordion simple bordered, shadowed bootstrap 5 collapsible accordion.">
+        <div>
+          <h3><span>Accordion Simple</span><span class="chip chip-ok">Working</span></h3>
+          <div class="my-2"><code>accordion.simple</code></div>
+          <p>Bordered, shadowed Bootstrap 5 collapsible accordion.</p>
+        </div>
+        <span class="hub-card-link">Open code &amp; live preview <i class="bi bi-arrow-right"></i></span>
+      </a>
+      <a class="variant-card" href="accordion-flush.html" data-search="accordion flush accordion flush borderless edge-to-edge accordion for embedding inside cards or drawers.">
+        <div>
+          <h3><span>Accordion Flush</span><span class="chip chip-ok">Working</span></h3>
+          <div class="my-2"><code>accordion.flush</code></div>
+          <p>Borderless edge-to-edge accordion for embedding inside cards or drawers.</p>
+        </div>
+        <span class="hub-card-link">Open code &amp; live preview <i class="bi bi-arrow-right"></i></span>
+      </a></div>
+      </section>
+
+    <section class="section-card gallery-group" data-group="standalone">
+      <div class="section-head">
+        <h2><i class="bi bi-search me-2 text-primary"></i>DataList &amp; Search Input <span class="text-secondary fw-normal small">(2 variants)</span></h2>
+      </div>
+      <div class="variant-grid">
+    <a class="variant-card" href="datalist.html" data-search="datalist simple datalist simple generates a native html &amp;lt;datalist&amp;gt; autocomplete list from json data.">
+      <div>
+        <h3><span>DataList Simple</span><span class="chip chip-ok">Working</span></h3>
+        <div class="my-2"><code>dataList.simple</code></div>
+        <p>Generates a native HTML &lt;datalist&gt; autocomplete list from JSON data.</p>
+      </div>
+      <span class="hub-card-link">Open code &amp; live preview <i class="bi bi-arrow-right"></i></span>
+    </a>
+    <a class="variant-card" href="search-input.html" data-search="searchinput simple search input simple renders a flex-aligned bootstrap label + &amp;lt;input type=&quot;search&quot;&amp;gt; shell.">
+      <div>
+        <h3><span>Search Input Simple</span><span class="chip chip-partial">Partial</span></h3>
+        <div class="my-2"><code>searchInput.simple</code></div>
+        <p>Renders a flex-aligned Bootstrap label + &lt;input type="search"&gt; shell.</p>
+      </div>
+      <span class="hub-card-link">Open code &amp; live preview <i class="bi bi-arrow-right"></i></span>
+    </a></div>
+    </section>
+  
+      <div class="prev-next">
+        <a href="../index.html"><div class="dir">← Previous</div><div class="label">Home Story</div></a>
+        <a class="next" href="how-to-use.html"><div class="dir">Next →</div><div class="label">How to Use This Repo</div></a>
+      </div>
+      <footer class="doc-footer">
+        <span>json-renderers-build-simple v1.5.2 · Study Documentation</span>
+        <span>Live demos powered directly by <code>docs/dist/v5/min.js</code></span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../assets/study.js"></script>
+  <script type="module">
+    const search = document.getElementById("gallery-search");
+    const pills = document.querySelectorAll(".filter-pill");
+    const groups = document.querySelectorAll(".gallery-group");
+    let activeFilter = "all";
+
+    const apply = () => {
+      const q = (search.value || "").trim().toLowerCase();
+      groups.forEach((group) => {
+        const matchesGroup = activeFilter === "all" || group.dataset.group === activeFilter;
+        if (!matchesGroup) {
+          group.classList.add("hidden");
+          return;
+        }
+        let visibleCount = 0;
+        group.querySelectorAll(".variant-card").forEach((card) => {
+          const hit = !q || (card.dataset.search || "").includes(q);
+          card.classList.toggle("hidden", !hit);
+          if (hit) visibleCount++;
+        });
+        group.classList.toggle("hidden", visibleCount === 0);
+      });
+    };
+
+    search.addEventListener("input", apply);
+    pills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        activeFilter = pill.dataset.filter;
+        pills.forEach((p) => p.classList.toggle("active", p === pill));
+        apply();
+      });
+    });
+  </script>
+</body>
+</html>
