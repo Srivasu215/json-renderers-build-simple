@@ -91,7 +91,7 @@
       align-items: center;
       justify-content: center;
       padding: clamp(20px, 4vh, 44px) clamp(18px, 4vw, 40px);
-      max-width: 980px;
+      max-width: 1180px;
       width: 100%;
       margin: 0 auto;
       text-align: center;
@@ -128,8 +128,8 @@
     .versions {
       width: 100%;
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(16px, 2.5vw, 26px);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(14px, 2vw, 22px);
       text-align: left;
     }
     .v-card {
@@ -237,7 +237,7 @@
       font-size: 0.74rem;
       color: #64748b;
     }
-    @media (max-width: 720px) {
+    @media (max-width: 960px) {
       .versions { grid-template-columns: 1fr; }
       footer { flex-direction: column; height: auto; padding: 12px 18px; gap: 4px; text-align: center; }
     }
@@ -260,41 +260,61 @@
     </p>
 
     <div class="versions">
-      <!-- LATEST VERSION FIRST: v2 -->
-      <a class="v-card latest" href="./v2/index.html">
+      <!-- LATEST VERSION FIRST: v3 -->
+      <a class="v-card latest" href="./v3/index.html">
+        <div>
+          <div class="v-top">
+            <span class="v-name">v3</span>
+            <span class="v-badge new"><i class="bi bi-stars"></i> Latest</span>
+          </div>
+          <h2 class="v-title">Complete Story + JSON Guides</h2>
+          <p class="v-desc">
+            Follows the full journey from repo story → <code>1 Engine</code> → global scope reference → dedicated <strong><code>columns</code></strong> and <strong><code>data</code></strong> JSON guides.
+          </p>
+          <ul class="v-points">
+            <li><i class="bi bi-check2-circle"></i> Full linear story chain end-to-end</li>
+            <li><i class="bi bi-check2-circle"></i> Separate <code>columns-guide.html</code> &amp; <code>data-guide.html</code></li>
+            <li><i class="bi bi-check2-circle"></i> Live editable JSON table playgrounds</li>
+          </ul>
+        </div>
+        <span class="v-cta">Open v3 Documentation <i class="bi bi-arrow-right"></i></span>
+      </a>
+
+      <!-- PREVIOUS VERSION: v2 -->
+      <a class="v-card" href="./v2/index.html">
         <div>
           <div class="v-top">
             <span class="v-name">v2</span>
-            <span class="v-badge new"><i class="bi bi-stars"></i> Latest</span>
+            <span class="v-badge old">Archive</span>
           </div>
-          <h2 class="v-title">Global Function &amp; Hover Menu Edition</h2>
+          <h2 class="v-title">Global Function &amp; Hover Menu</h2>
           <p class="v-desc">
-            A sleek, curiosity-driven story centered on one global function — <code>window.ks.jsonRenderers.build.simple.render()</code> — with zero sidebars and instant cascading navigation.
+            Dark midnight edition featuring the repo-highlighted story home, interactive <code>1 Engine</code> page, and cascading hover <strong>Examples</strong> menu.
           </p>
           <ul class="v-points">
-            <li><i class="bi bi-check2-circle"></i> Live synced code-to-UI home screen</li>
-            <li><i class="bi bi-check2-circle"></i> Dedicated <code>global-function.html</code> story page</li>
-            <li><i class="bi bi-check2-circle"></i> Sidebar-free example pages with hover Examples menu</li>
+            <li><i class="bi bi-check2-circle"></i> Repo-focused minimal home screen</li>
+            <li><i class="bi bi-check2-circle"></i> <code>global-function.html</code> + usage guide</li>
+            <li><i class="bi bi-check2-circle"></i> Sidebar-free example pages</li>
           </ul>
         </div>
         <span class="v-cta">Open v2 Documentation <i class="bi bi-arrow-right"></i></span>
       </a>
 
-      <!-- PREVIOUS VERSION: v1 -->
+      <!-- ARCHIVE VERSION: v1 -->
       <a class="v-card" href="./v1/index.html">
         <div>
           <div class="v-top">
             <span class="v-name">v1</span>
             <span class="v-badge old">Archive</span>
           </div>
-          <h2 class="v-title">Classic Sidebar &amp; Gallery Edition</h2>
+          <h2 class="v-title">Classic Sidebar &amp; Gallery</h2>
           <p class="v-desc">
             The original light-themed study docs featuring a persistent left sidebar, searchable Examples gallery, and a dedicated <code>package.json</code> repo guide.
           </p>
           <ul class="v-points">
-            <li><i class="bi bi-check2-circle"></i> Classic sidebar layout across all 36 pages</li>
+            <li><i class="bi bi-check2-circle"></i> Classic sidebar layout across 36 pages</li>
             <li><i class="bi bi-check2-circle"></i> Dedicated <code>examples.html</code> &amp; <code>how-to-use.html</code></li>
-            <li><i class="bi bi-check2-circle"></i> All live interactive <code>v5/min.js</code> demos intact</li>
+            <li><i class="bi bi-check2-circle"></i> All live interactive <code>v5/min.js</code> demos</li>
           </ul>
         </div>
         <span class="v-cta">Open v1 Documentation <i class="bi bi-arrow-right"></i></span>
@@ -304,7 +324,7 @@
 
   <footer>
     <span>json-renderers-build-simple · Study Versions Index</span>
-    <span>Latest: v2 · Archive: v1 · KeshavSoft</span>
+    <span>Latest: v3 · Previous: v2, v1 · KeshavSoft</span>
   </footer>
 </body>
 </html>

@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keys, Data &amp; Columns — json-renderers-build-simple v3</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../assets/study.css" rel="stylesheet">
+  <link href="../assets/v3-dark.css" rel="stylesheet">
+  <style>
+    .keys-story-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .key-story-card {
+      background: var(--gf-card-alt);
+      border: 1px solid var(--gf-border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .key-story-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .key-name {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #67e8f9;
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.34);
+      padding: 2px 9px;
+      border-radius: 8px;
+    }
+    .key-req {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .key-req.yes {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.34);
+    }
+    .key-req.opt {
+      background: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+    }
+    .key-story-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    .key-ex {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      color: #e2e8f0;
+      background: #070b14;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 8px;
+      padding: 7px 10px;
+    }
+    .raka-shapes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .raka-shape-card {
+      background: var(--gf-card-alt);
+      border: 1px solid var(--gf-border);
+      border-radius: 13px;
+      padding: 14px 15px;
+    }
+    .raka-shape-card h3 {
+      margin: 0 0 6px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .raka-shape-card .families {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      margin-bottom: 8px;
+    }
+    @media (max-width: 780px) {
+      .keys-story-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="doc-topbar">
+    <div class="doc-topbar-left">
+      <div class="doc-crumb">
+        <a href="../index.html"><i class="bi bi-house-door"></i> Home</a>
+        <span>/</span>
+        <a href="global-function.html">Global Function</a>
+        <span>/</span>
+        <a href="global-function-usage.html">Usage Guide</a>
+        <span>/</span>
+        <span class="current">Keys, Data &amp; Columns</span>
+      </div>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <a class="hub-btn" href="../../index.html"><i class="bi bi-layers"></i> Versions</a>
+      <a class="hub-btn" href="global-function.html"><i class="bi bi-globe2"></i> Global Function</a>
+      <button type="button" class="hub-btn" data-examples-menu><i class="bi bi-grid-3x3-gap"></i> Examples <i class="bi bi-chevron-down" style="font-size:.66rem;opacity:.75"></i></button>
+    </div>
+  </header>
+
+  <div class="doc-shell no-sidebar">
+    <main class="doc-content">
+      <section class="page-hero">
+        <div class="page-eyebrow">
+          <span class="chip chip-key">6 Keys · Every UI Family</span>
+          <span class="chip chip-ok"><i class="bi bi-filetype-json"></i> Step 4 of Story</span>
+        </div>
+        <h1>Every UI Uses the Same Keys &amp; JSON</h1>
+        <p class="lead">
+          Whether you build a <strong>table, form, select, datalist, menu, card, list, or accordion</strong>,
+          <code>window.ks.jsonRenderers.build.simple.render()</code> always tells the same story.
+          You pass 6 simple keys — and put your JSON inside <code>raka</code>.
+        </p>
+      </section>
+
+      <section class="section-card">
+        <div class="section-head">
+          <h2>How Every Component Flows</h2>
+        </div>
+        <div class="dc-flow">
+          <div class="dc-node">
+            <div class="icon"><i class="bi bi-tags"></i></div>
+            <div class="name">mainKey + subKey</div>
+            <div class="desc">Choose which UI family &amp; variant you want</div>
+          </div>
+          <div class="dc-op">+</div>
+          <div class="dc-node">
+            <div class="icon"><i class="bi bi-filetype-json"></i></div>
+            <div class="name">raka</div>
+            <div class="desc">Your JSON: <code>columns</code>, <code>data</code>, <code>items</code>, or fields</div>
+          </div>
+          <div class="dc-op">→</div>
+          <div class="dc-node accent">
+            <div class="icon"><i class="bi bi-geo-alt"></i></div>
+            <div class="name">targetHtmlId</div>
+            <div class="desc">Where to mount (+ <code>appendPosition</code>, <code>showLog</code>)</div>
+          </div>
+          <div class="dc-op">→</div>
+          <div class="dc-node">
+            <div class="icon"><i class="bi bi-window-stack"></i></div>
+            <div class="name">Live UI</div>
+            <div class="desc">Table, Form, Select, Menu, Card, List &amp; more</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-head">
+          <h2>The Story of Each Key in <code>render({...})</code></h2>
+          <span class="small text-secondary">Simple meaning + example for all 6 keys</span>
+        </div>
+        <div class="keys-story-grid">
+          <div class="key-story-card">
+            <div class="key-story-head">
+              <span class="key-name">mainKey</span>
+              <span class="key-req yes">Required</span>
+            </div>
+            <p>Tells the engine <strong>which component family</strong> to build. Think of it as choosing the main tool from the toolbox.</p>
+            <div class="key-ex">mainKey: "table" | "form" | "select" | "menu" | "card" | "list" | "accordion" | "dataList"</div>
+          </div>
+
+          <div class="key-story-card">
+            <div class="key-story-head">
+              <span class="key-name">subKey</span>
+              <span class="key-req yes">Required</span>
+            </div>
+            <p>Picks the <strong>exact variation</strong> inside that family — for example, a plain table vs a sortable one, or a bordered card vs one with a footer.</p>
+            <div class="key-ex">subKey: "simple" | "headerOnly" | "withFooter" | "optionsOnly" | "bs5" | "group" | "flush"</div>
+          </div>
+
+          <div class="key-story-card">
+            <div class="key-story-head">
+              <span class="key-name">raka</span>
+              <span class="key-req yes">Required</span>
+            </div>
+            <p>Carries <strong>all your JSON data</strong> into the renderer. Depending on the recipe, it holds <code>columns</code>, <code>data</code>, <code>items</code>, or card properties.</p>
+            <div class="key-ex">raka: { columns, data }  // or { columns } / { items } / { title, text }</div>
+          </div>
+
+          <div class="key-story-card">
+            <div class="key-story-head">
+              <span class="key-name">targetHtmlId</span>
+              <span class="key-req yes">Required</span>
+            </div>
+            <p>The HTML element <code>id</code> where the finished UI will be placed on your page. Just put an empty <code>&lt;div id="..."&gt;</code> in HTML.</p>
+            <div class="key-ex">targetHtmlId: "form-container"</div>
+          </div>
+
+          <div class="key-story-card">
+            <div class="key-story-head">
+              <span class="key-name">appendPosition</span>
+              <span class="key-req opt">Optional</span>
+            </div>
+            <p>Decides <strong>how</strong> the UI is placed inside the target: <code>"replace"</code> clears old content first; <code>"prepend"</code> inserts at the top.</p>
+            <div class="key-ex">appendPosition: "replace"  // or "prepend"</div>
+          </div>
+
+          <div class="key-story-card">
+            <div class="key-story-head">
+              <span class="key-name">showLog</span>
+              <span class="key-req opt">Optional</span>
+            </div>
+            <p>A debugging switch. Set it to <code>true</code> when learning or troubleshooting to inspect render logs inside browser DevTools.</p>
+            <div class="key-ex">showLog: false  // true prints helpful console logs</div>
+          </div>
+        </div>
+
+        <div class="table-responsive mt-4">
+          <table class="study-table">
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Required</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>mainKey</code></td><td>Yes</td><td>Component family name.</td></tr>
+              <tr><td><code>subKey</code></td><td>Yes</td><td>Variant inside that family.</td></tr>
+              <tr><td><code>raka</code></td><td>Yes</td><td>Data payload handed straight to <code>runInstructions()</code>.</td></tr>
+              <tr><td><code>targetHtmlId</code></td><td>Yes</td><td><code>id</code> of the existing DOM element to mount into.</td></tr>
+              <tr><td><code>appendPosition</code></td><td>No</td><td>Controls insertion mode (<code>"replace"</code> or <code>"prepend"</code>).</td></tr>
+              <tr><td><code>showLog</code></td><td>No</td><td>Enables console diagnostics inside the DOM layer.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-head">
+          <h2>What Goes Inside <code>raka</code> Across All Families?</h2>
+          <span class="small text-secondary">Not just tables — every component uses JSON</span>
+        </div>
+        <div class="raka-shapes-grid">
+          <div class="raka-shape-card">
+            <h3><code>columns</code> + <code>data</code></h3>
+            <div class="families">Used by: <strong>table</strong>, <strong>select.simple</strong>, <strong>dataList</strong></div>
+            <div class="key-ex">raka: { columns, data }</div>
+          </div>
+          <div class="raka-shape-card">
+            <h3><code>columns</code> only</h3>
+            <div class="families">Used by: <strong>form</strong>, <strong>table.headerOnly</strong></div>
+            <div class="key-ex">raka: { columns }</div>
+          </div>
+          <div class="raka-shape-card">
+            <h3><code>data</code> array only</h3>
+            <div class="families">Used by: <strong>select.optionsOnly</strong></div>
+            <div class="key-ex">raka: { data: ["A", "B"] }</div>
+          </div>
+          <div class="raka-shape-card">
+            <h3><code>items</code> array</h3>
+            <div class="families">Used by: <strong>menu</strong>, <strong>list</strong>, <strong>accordion</strong></div>
+            <div class="key-ex">raka: { items: [ ... ] }</div>
+          </div>
+          <div class="raka-shape-card">
+            <h3>Direct fields</h3>
+            <div class="families">Used by: <strong>card</strong>, <strong>searchInput</strong></div>
+            <div class="key-ex">raka: { title, text, ... }</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-head">
+          <h2>Deep Dive Into <code>columns</code> &amp; <code>data</code></h2>
+          <span class="small text-secondary">Separate guide pages for each JSON piece</span>
+        </div>
+        <div class="guide-split">
+          <a class="guide-card" href="columns-guide.html">
+            <div>
+              <span class="g-icon"><i class="bi bi-layout-three-columns"></i></span>
+              <h3 class="mt-3">1. How to Give <code>columns</code></h3>
+              <p class="mt-2">
+                Used by tables, forms, selects, and datalists. Learn the exact <code>columns.json</code> structure —
+                <code>columnName</code>, <code>width</code>, and metadata — and test changes live.
+              </p>
+            </div>
+            <span class="g-cta">Open Columns Guide <i class="bi bi-arrow-right"></i></span>
+          </a>
+
+          <a class="guide-card" href="data-guide.html">
+            <div>
+              <span class="g-icon"><i class="bi bi-database-check"></i></span>
+              <h3 class="mt-3">2. How to Give <code>data</code></h3>
+              <p class="mt-2">
+                Learn how to pass records from a local <code>data.json</code> file or a live backend
+                <code>fetch()</code> API — and how every property matches <code>columnName</code>.
+              </p>
+            </div>
+            <span class="g-cta">Open Data Guide <i class="bi bi-arrow-right"></i></span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-head">
+          <h2>See the Same 6 Keys Render Different UIs</h2>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="file-tab-btn active" data-demo="table">table.simple</button>
+            <button type="button" class="file-tab-btn" data-demo="form">form.simple</button>
+            <button type="button" class="file-tab-btn" data-demo="list">list.group</button>
+            <button type="button" class="file-tab-btn" data-demo="card">card.withFooter</button>
+          </div>
+        </div>
+        <div class="demo-stage">
+          <div id="dc-combined-target"></div>
+        </div>
+        <div id="dc-combined-status" class="demo-status mt-2">Initializing…</div>
+      </section>
+
+      <div class="prev-next">
+        <a href="global-function-usage.html"><div class="dir">← Previous</div><div class="label">Global Scope Reference</div></a>
+        <a class="next" href="columns-guide.html"><div class="dir">Next →</div><div class="label">How to Give Columns (JSON)</div></a>
+      </div>
+
+      <footer class="doc-footer">
+        <span>json-renderers-build-simple v1.5.2 · Study Documentation v3</span>
+        <span>KeshavSoft · MIT License</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../assets/study.js"></script>
+  <script type="module">
+    import "../../../dist/v5/min.js";
+
+    const columns = [
+      { columnName: "patientName", width: "180px" },
+      { columnName: "mobile", width: "150px" },
+      { columnName: "city", width: "150px" }
+    ];
+    const data = [
+      { patientName: "Subba Rao", mobile: "9876543210", city: "Hyderabad" },
+      { patientName: "Lakshmi Devi", mobile: "9123456789", city: "Vijayawada" }
+    ];
+
+    const DEMOS = {
+      table: { mainKey: "table", subKey: "simple", raka: { columns, data } },
+      form: { mainKey: "form", subKey: "simple", raka: { columns } },
+      list: {
+        mainKey: "list", subKey: "group",
+        raka: { items: [{ text: "columns + data", badge: "table / select" }, { text: "columns only", badge: "form" }, { text: "items array", badge: "menu / list" }] }
+      },
+      card: {
+        mainKey: "card", subKey: "withFooter",
+        raka: {
+          headerTitle: "Same 6 Keys",
+          title: "Different mainKey + subKey",
+          text: "Only the recipe name and raka shape changed — everything else stayed identical.",
+          footerText: "json-renderers-build-simple v1.5.2"
+        }
+      }
+    };
+
+    const statusEl = document.getElementById("dc-combined-status");
+    const btns = document.querySelectorAll("[data-demo]");
+
+    const run = (key) => {
+      const cfg = DEMOS[key];
+      btns.forEach((b) => b.classList.toggle("active", b.dataset.demo === key));
+      try {
+        window.ks.jsonRenderers.build.simple.render({
+          mainKey: cfg.mainKey,
+          subKey: cfg.subKey,
+          raka: cfg.raka,
+          targetHtmlId: "dc-combined-target",
+          appendPosition: "replace",
+          showLog: false
+        });
+        statusEl.className = "demo-status ok mt-2";
+        statusEl.innerHTML = `<i class="bi bi-check-circle-fill"></i> Rendered <code>${cfg.mainKey}.${cfg.subKey}</code> using the exact same 6 keys.`;
+      } catch (err) {
+        statusEl.className = "demo-status err mt-2";
+        statusEl.innerHTML = `<i class="bi bi-exclamation-triangle-fill"></i> ${err.message}`;
+      }
+    };
+
+    btns.forEach((b) => b.addEventListener("click", () => run(b.dataset.demo)));
+    run("table");
+  </script>
+</body>
+</html>
