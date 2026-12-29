@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Table Examples — json-renderers-build-simple Study</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../assets/study.css" rel="stylesheet">
+  
+</head>
+<body>
+  <header class="doc-topbar">
+    <div class="doc-topbar-left">
+      <div class="doc-crumb"><a href="../index.html"><i class="bi bi-house-door"></i> Home</a><span>/</span><span class="current">Table</span></div>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <a class="hub-btn" href="../../index.html"><i class="bi bi-layers"></i> Versions</a>
+      <a class="hub-btn" href="global-function.html"><i class="bi bi-globe2"></i> Global Function</a>
+      <button type="button" class="hub-btn" data-examples-menu><i class="bi bi-grid-3x3-gap"></i> Examples <i class="bi bi-chevron-down" style="font-size:.66rem;opacity:.75"></i></button>
+    </div>
+  </header>
+
+  <div class="doc-shell no-sidebar">
+    <main class="doc-content">
+      
+    <section class="page-hero">
+      <div class="page-eyebrow">
+        <span class="chip chip-key"><i class="bi bi-table"></i> mainKey: "table"</span>
+        <span class="chip chip-key">7 variants</span>
+      </div>
+      <h1>Table Examples</h1>
+      <p class="lead">Build Bootstrap 5 tables from local columns.json and fetched row data — from simple tables to headerOnly, bodyOnly, footers, and sortable headers.</p>
+    </section>
+
+    <section class="section-card">
+      <div class="section-head"><h2>All Table Variants</h2></div>
+      <div class="variant-grid">
+    <a class="variant-card" href="table-simple.html">
+      <div>
+        <h3><span>Table Simple</span><span class="chip chip-ok">Working</span></h3>
+        <div class="my-2"><code>table.simple</code></div>
+        <p>Standard Bootstrap table with colgroup, thead, and tbody.</p>
+      </div>
+      <span class="hub-card-link">Open live page <i class="bi bi-arrow-right"></i></span>
+    </a>
+    <a class="variant-card" href="table-header-only.html">
+      <div>
+        <h3><span>Table Header Only</span><span class="chip chip-ok">Working</span></h3>
+        <div class="my-2"><code>table.headerOnly</code></div>
+        <p>Renders only colgroup and thead without any body rows.</p>
+      </div>
+      <span class="hub-card-link">Open live page <i class="bi bi-arrow-right"></i></span>
+    </a>
+    <a class="variant-card" href="table-body-only.html">
+      <div>
+        <h3><span>Table Body Only</span><span class="chip chip-ok">Working</span></h3>
+        <div class="my-2"><code>table.bodyOnly</code></div>
+        <p>Renders a table shell with only tbody rows (no header).</p>
+      </div>
+      <span class="hub-card-link">Open live page <i class="bi bi-arrow-right"></i></span>
+    </a>
+    <a class="variant-card" href="table-with-footer.html">
+      <div>
+        <h3><span>Table With Footer</span><span class="chip chip-ok">Working</span></h3>
+        <div class="my-2"><code>table.withFooter</code></div>
+        <p>Adds a tfoot row of input controls below the table body.</p>
+      </div>
+      <span class="hub-card-link">Open live page <i class="bi bi-arrow-right"></i></span>
+    </a>
+    <a class="variant-card" href="table-simple-sortable.html">
+      <div>
+        <h3><span>Table Simple Sortable</span><span class="chip chip-ok">Working</span></h3>
+        <div class="my-2"><code>table.simpleSortable</code></div>
+        <p>Clickable headers with sort indicators (⇅) and data-sort-order.</p>
+      </div>
+      <span class="hub-card-link">Open live page <i class="bi bi-arrow-right"></i></span>
+    </a>
+    <a class="variant-card" href="table-simple-with-search.html">
+      <div>
+        <h3><span>Table Simple With Search</span><span class="chip chip-ok">Working</span></h3>
+        <div class="my-2"><code>table.simpleWithSearch</code></div>
+        <p>Prepends a search toolbar slot above a standard simple table.</p>
+      </div>
+      <span class="hub-card-link">Open live page <i class="bi bi-arrow-right"></i></span>
+    </a>
+    <a class="variant-card" href="table-full.html">
+      <div>
+        <h3><span>Table Full (WIP)</span><span class="chip chip-wip">WIP</span></h3>
+        <div class="my-2"><code>table.full</code></div>
+        <p>Planned all-in-one table with footer, search, serial column, and action buttons.</p>
+      </div>
+      <span class="hub-card-link">Open live page <i class="bi bi-arrow-right"></i></span>
+    </a></div>
+    </section>
+
+    <section class="section-card">
+      <div class="section-head"><h2>Quick Comparison Table</h2></div>
+      <div class="table-responsive">
+        <table class="study-table">
+          <thead><tr><th>Page</th><th>Keys</th><th>Base Spec</th><th>Status</th></tr></thead>
+          <tbody>
+    <tr>
+      <td><a href="table-simple.html" class="fw-semibold text-decoration-none">Table Simple</a></td>
+      <td><code>table</code> / <code>simple</code></td>
+      <td><code>tableSimple</code></td>
+      <td><span class="chip chip-ok">Working</span></td>
+    </tr>
+    <tr>
+      <td><a href="table-header-only.html" class="fw-semibold text-decoration-none">Table Header Only</a></td>
+      <td><code>table</code> / <code>headerOnly</code></td>
+      <td><code>tableHeaderOnly</code></td>
+      <td><span class="chip chip-ok">Working</span></td>
+    </tr>
+    <tr>
+      <td><a href="table-body-only.html" class="fw-semibold text-decoration-none">Table Body Only</a></td>
+      <td><code>table</code> / <code>bodyOnly</code></td>
+      <td><code>tableBodyOnly</code></td>
+      <td><span class="chip chip-ok">Working</span></td>
+    </tr>
+    <tr>
+      <td><a href="table-with-footer.html" class="fw-semibold text-decoration-none">Table With Footer</a></td>
+      <td><code>table</code> / <code>withFooter</code></td>
+      <td><code>tableWithFooter</code></td>
+      <td><span class="chip chip-ok">Working</span></td>
+    </tr>
+    <tr>
+      <td><a href="table-simple-sortable.html" class="fw-semibold text-decoration-none">Table Simple Sortable</a></td>
+      <td><code>table</code> / <code>simpleSortable</code></td>
+      <td><code>tableSimple</code></td>
+      <td><span class="chip chip-ok">Working</span></td>
+    </tr>
+    <tr>
+      <td><a href="table-simple-with-search.html" class="fw-semibold text-decoration-none">Table Simple With Search</a></td>
+      <td><code>table</code> / <code>simpleWithSearch</code></td>
+      <td><code>tableSimple</code></td>
+      <td><span class="chip chip-ok">Working</span></td>
+    </tr>
+    <tr>
+      <td><a href="table-full.html" class="fw-semibold text-decoration-none">Table Full (WIP)</a></td>
+      <td><code>table</code> / <code>full</code></td>
+      <td><code>tableWithFooter</code></td>
+      <td><span class="chip chip-wip">WIP</span></td>
+    </tr></tbody>
+        </table>
+      </div>
+    </section>
+  
+      <div class="prev-next">
+        <a href="global-function.html"><div class="dir">← Previous</div><div class="label">Global Function (window.ks)</div></a>
+        <a class="next" href="table-simple.html"><div class="dir">Next →</div><div class="label">Table Simple</div></a>
+      </div>
+      <footer class="doc-footer">
+        <span>json-renderers-build-simple v1.5.2 · Study Documentation</span>
+        <span>Live demos powered directly by <code>docs/dist/v5/min.js</code></span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../assets/study.js"></script>
+  
+</body>
+</html>
