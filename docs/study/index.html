@@ -128,7 +128,7 @@
     .versions {
       width: 100%;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: clamp(14px, 2vw, 22px);
       text-align: left;
     }
@@ -260,20 +260,40 @@
     </p>
 
     <div class="versions">
-      <!-- LATEST VERSION FIRST: v3 -->
-      <a class="v-card latest" href="./v3/index.html">
+      <!-- LATEST VERSION FIRST: v4 -->
+      <a class="v-card latest" href="./v4/index.html">
+        <div>
+          <div class="v-top">
+            <span class="v-name">v4</span>
+            <span class="v-badge new"><i class="bi bi-stars"></i> Latest</span>
+          </div>
+          <h2 class="v-title">Short-Notes Edition</h2>
+          <p class="v-desc">
+            Concise, meaningful short notes on every page: <strong>What</strong> the repo does, <strong>How</strong> it works, <strong>What</strong> is needed, and the <strong>6 important keys</strong>.
+          </p>
+          <ul class="v-points">
+            <li><i class="bi bi-check2-circle"></i> Quick 10-second read per page</li>
+            <li><i class="bi bi-check2-circle"></i> Clean <code>What / How / Needed</code> home cards</li>
+            <li><i class="bi bi-check2-circle"></i> Short <code>columns</code>, <code>data</code> &amp; keys cheat-sheets</li>
+          </ul>
+        </div>
+        <span class="v-cta">Open v4 Documentation <i class="bi bi-arrow-right"></i></span>
+      </a>
+
+      <!-- PREVIOUS VERSION: v3 -->
+      <a class="v-card" href="./v3/index.html">
         <div>
           <div class="v-top">
             <span class="v-name">v3</span>
-            <span class="v-badge new"><i class="bi bi-stars"></i> Latest</span>
+            <span class="v-badge old">Archive</span>
           </div>
           <h2 class="v-title">Complete Story + JSON Guides</h2>
           <p class="v-desc">
-            Follows the full journey from repo story → <code>1 Engine</code> → global scope reference → dedicated <strong><code>columns</code></strong> and <strong><code>data</code></strong> JSON guides.
+            Detailed story chain from repo home → <code>1 Engine</code> → usage code → keys &amp; dedicated <strong><code>columns</code></strong> and <strong><code>data</code></strong> JSON guides.
           </p>
           <ul class="v-points">
             <li><i class="bi bi-check2-circle"></i> Full linear story chain end-to-end</li>
-            <li><i class="bi bi-check2-circle"></i> Separate <code>columns-guide.html</code> &amp; <code>data-guide.html</code></li>
+            <li><i class="bi bi-check2-circle"></i> Detailed key story cards &amp; parameter table</li>
             <li><i class="bi bi-check2-circle"></i> Live editable JSON table playgrounds</li>
           </ul>
         </div>
@@ -324,7 +344,7 @@
 
   <footer>
     <span>json-renderers-build-simple · Study Versions Index</span>
-    <span>Latest: v3 · Previous: v2, v1 · KeshavSoft</span>
+    <span>Latest: v4 · Previous: v3, v2, v1 · KeshavSoft</span>
   </footer>
 </body>
 </html>
