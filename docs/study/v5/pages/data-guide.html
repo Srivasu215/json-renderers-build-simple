@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>data Note — json-renderers-build-simple v5</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../assets/study.css" rel="stylesheet">
+  <link href="../assets/v3-dark.css" rel="stylesheet">
+</head>
+<body>
+  <header class="doc-topbar">
+    <div class="doc-topbar-left">
+      <div class="doc-crumb">
+        <a href="../index.html"><i class="bi bi-house-door"></i> Home</a>
+        <span>/</span>
+        <a href="data-and-columns.html">Important Keys</a>
+        <span>/</span>
+        <span class="current">data</span>
+      </div>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <a class="hub-btn" href="../../index.html"><i class="bi bi-layers"></i> Versions</a>
+      <a class="hub-btn" href="global-function.html"><i class="bi bi-globe2"></i> Global Function</a>
+      <button type="button" class="hub-btn" data-examples-menu><i class="bi bi-grid-3x3-gap"></i> Examples <i class="bi bi-chevron-down" style="font-size:.66rem;opacity:.75"></i></button>
+    </div>
+  </header>
+
+  <div class="doc-shell no-sidebar">
+    <main class="doc-content">
+      <section class="page-hero">
+        <div class="page-eyebrow">
+          <span class="chip chip-key">Short Note · Records</span>
+          <span class="chip chip-ok">data.json or fetch()</span>
+        </div>
+        <h1><code>data</code></h1>
+        <p class="lead">An array of objects — <strong>1 object = 1 row</strong>. Load from a local file or fetch from your API.</p>
+      </section>
+
+      <section class="section-card">
+        <div class="section-head">
+          <h2>1. Two Short Ways</h2>
+        </div>
+        <div data-tab-group>
+          <div class="file-tabs">
+            <button type="button" class="file-tab-btn active" data-tab-target="d-api">API fetch()</button>
+            <button type="button" class="file-tab-btn" data-tab-target="d-file">Local data.json</button>
+          </div>
+          <div class="file-tab-panel active" data-tab-panel="d-api">
+            <div class="code-block-wrap"><pre class="study-code"><code>const res = await fetch("http://localhost:3005/read");
+const data = await res.json();</code></pre></div>
+          </div>
+          <div class="file-tab-panel" data-tab-panel="d-file">
+            <div class="code-block-wrap"><pre class="study-code"><code>import data from "./data/data.json" with { type: "json" };</code></pre></div>
+          </div>
+        </div>
+        <div class="note-box warn mt-3">
+          <strong>Golden rule:</strong> Row key = <code>columnName</code> (exact spelling &amp; case).
+        </div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-head">
+          <h2>2. Try Editing <code>data</code></h2>
+          <div class="d-flex gap-2">
+            <button id="data-reset-btn" type="button" class="btn btn-sm btn-outline-light">Reset</button>
+            <button id="data-run-btn" type="button" class="btn btn-sm btn-primary"><i class="bi bi-play-fill"></i> Run</button>
+          </div>
+        </div>
+        <textarea id="data-editor" class="demo-editor mb-3" spellcheck="false" style="min-height:140px"></textarea>
+        <div class="demo-stage"><div id="data-live-target"></div></div>
+        <div id="data-live-status" class="demo-status mt-2">Initializing…</div>
+      </section>
+
+      <div class="prev-next">
+        <a href="columns-guide.html"><div class="dir">← Previous</div><div class="label">columns.json Note</div></a>
+        <a class="next" href="table-simple.html"><div class="dir">Next →</div><div class="label">Open First Live Example</div></a>
+      </div>
+
+      <footer class="doc-footer">
+        <span>json-renderers-build-simple v1.5.2 · Study Documentation v5</span>
+        <span>KeshavSoft · MIT License</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../assets/study.js"></script>
+  <script type="module">
+    import "../../../dist/v5/min.js";
+
+    const fixedColumns = [
+      { columnName: "patientName", width: "180px" },
+      { columnName: "mobile", width: "150px" },
+      { columnName: "city", width: "150px" }
+    ];
+    const initialData = [
+      { patientName: "Subba Rao", mobile: "9876543210", city: "Hyderabad" },
+      { patientName: "Lakshmi Devi", mobile: "9123456789", city: "Vijayawada" }
+    ];
+
+    const editor = document.getElementById("data-editor");
+    const statusEl = document.getElementById("data-live-status");
+
+    const run = () => {
+      try {
+        const data = JSON.parse(editor.value);
+        if (!Array.isArray(data)) throw new Error("data must be an array.");
+        window.ks.jsonRenderers.build.simple.render({
+          mainKey: "table", subKey: "simple",
+          raka: { columns: fixedColumns, data },
+          targetHtmlId: "data-live-target"
+        });
+        statusEl.className = "demo-status ok mt-2";
+        statusEl.innerHTML = `<i class="bi bi-check-circle-fill"></i> Rendered ${data.length} rows.`;
+      } catch (err) {
+        statusEl.className = "demo-status err mt-2";
+        statusEl.innerHTML = `<i class="bi bi-exclamation-triangle-fill"></i> ${err.message}`;
+      }
+    };
+
+    editor.value = JSON.stringify(initialData, null, 2);
+    document.getElementById("data-run-btn").addEventListener("click", run);
+    document.getElementById("data-reset-btn").addEventListener("click", () => { editor.value = JSON.stringify(initialData, null, 2); run(); });
+    run();
+  </script>
+</body>
+</html>
